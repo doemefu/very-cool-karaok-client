@@ -130,7 +130,7 @@ Top features new contributors could add:
 
 2. **Karaoke song versions** — integrate an instrumental/karaoke track source so the vocals are removed, making it a true sing-along experience rather than singing over the original recording.
 
-3. **Multi-device audio** — allow all participants' devices to play the audio simultaneously so the sound fills the room, rather than only the host's device acting as the speaker.
+3. **Leave session & history** — implement a leave-session button that tracks past participants and persists session history, so ended sessions appear in each user's history dashboard.
 
 ---
 
