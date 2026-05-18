@@ -75,6 +75,7 @@ export default function CreateSession() {
 
       <Content style={{ padding: "48px 24px" }}>
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
+
           {/* Steps */}
           <Card
             style={{

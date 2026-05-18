@@ -93,7 +93,7 @@ export default function SongSearchDrawer({ open, onClose, onAddSong, sessionId }
       )}
 
       {!searchQuery && (
-        <Empty description="Search for songs to add to your queue" style={{ marginTop: 48 }} />
+        <Empty description={<span style={{ color: "rgba(255,255,255,0.45)" }}>Search for songs to add to your queue</span>} style={{ marginTop: 48 }} />
       )}
     </Drawer>
   );

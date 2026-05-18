@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Avatar, Badge, Button, Dropdown, Flex, Layout, Tabs, Typography } from 'antd';
 import { LockOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import useLocalStorage from '@/hooks/useLocalStorage';
 import { useApi } from '@/hooks/useApi';
 import { Session, SessionStatus } from '@/types/session';
@@ -184,43 +185,38 @@ export default function Dashboard() {
         </Dropdown>
       </Header>
 
-      <Content style={{ padding: '48px 24px' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+      <Content style={{ padding: '24px', display: 'flex', alignItems: 'stretch', minHeight: 'calc(100vh - 64px)' }}>
+        <div style={{ maxWidth: 1400, margin: '0 auto', width: '100%', display: 'grid', gridTemplateColumns: '2fr 3fr', gap: 0, alignItems: 'center' }}>
 
-          {/* Action cards */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24, marginBottom: 48 }}>
-            <div
-              onClick={() => router.push('/create-session')}
-              style={{
-                textAlign: 'center',
-                cursor: 'pointer',
-                background: 'linear-gradient(135deg, #FF2D7E 0%, #C91F5E 100%)',
-                borderRadius: 8,
-                padding: '48px 24px',
-              }}
-            >
-              <Title level={3} style={{ color: '#FFFFFF', marginBottom: 8 }}>Create a Party 🎤</Title>
-              <Text style={{ color: 'rgba(255,255,255,0.9)' }}>Start a new karaoke session</Text>
-            </div>
-
-            <div
-              onClick={() => router.push('/join-session')}
-              style={{
-                textAlign: 'center',
-                cursor: 'pointer',
-                background: 'linear-gradient(135deg, #00C2FF 0%, #0091C7 100%)',
-                borderRadius: 8,
-                padding: '48px 24px',
-              }}
-            >
-              <Title level={3} style={{ color: '#FFFFFF', marginBottom: 8 }}>Join a Party 🎉</Title>
-              <Text style={{ color: 'rgba(255,255,255,0.9)' }}>Enter a session PIN</Text>
-            </div>
+          {/* Left — Logo */}
+          <div style={{ textAlign: 'center' }}>
+            <Image src="/Logo2.svg" alt="Karaokee" width={1100} height={1100} style={{ maxWidth: '100%', height: 'auto' }} />
           </div>
 
-          {/* Session history tabs */}
-          <div style={{ background: "#1A1A2E", borderRadius: 12, padding: 24, border: "1px solid rgba(255,255,255,0.08)" }}>
-            <Tabs items={tabItems} />
+          {/* Right — Actions + History */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+            {/* Action cards */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+              <div
+                onClick={() => router.push('/create-session')}
+                style={{ textAlign: 'center', cursor: 'pointer', background: 'linear-gradient(135deg, #FF2D7E 0%, #C91F5E 100%)', borderRadius: 8, padding: '24px 16px' }}
+              >
+                <Title level={4} style={{ color: '#FFFFFF', marginBottom: 4 }}>Create a Party</Title>
+                <Text style={{ color: 'rgba(255,255,255,0.9)' }}>Start a new karaoke session</Text>
+              </div>
+              <div
+                onClick={() => router.push('/join-session')}
+                style={{ textAlign: 'center', cursor: 'pointer', background: 'linear-gradient(135deg, #00C2FF 0%, #0091C7 100%)', borderRadius: 8, padding: '24px 16px' }}
+              >
+                <Title level={4} style={{ color: '#FFFFFF', marginBottom: 4 }}>Join a Party</Title>
+                <Text style={{ color: 'rgba(255,255,255,0.9)' }}>Enter a session PIN</Text>
+              </div>
+            </div>
+
+            {/* Session history */}
+            <div style={{ background: '#1A1A2E', borderRadius: 12, padding: 24, border: '1px solid rgba(255,255,255,0.08)' }}>
+              <Tabs items={tabItems} />
+            </div>
           </div>
 
         </div>

@@ -7,7 +7,8 @@ import useLocalStorage from "@/hooks/useLocalStorage";
 import { User } from "@/types/user";
 import { ApplicationError } from "@/types/error";
 import { Layout, Card, Input, Button, Tabs, Alert, Typography, Form } from "antd";
-import { UserOutlined, LockOutlined } from "@ant-design/icons";
+import { UserOutlined, LockOutlined, EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons";
+import Image from "next/image";
 
 const { Content } = Layout;
 const { Title, Text } = Typography;
@@ -121,7 +122,7 @@ export default function LandingPage() {
         name="password"
         rules={[{ required: true, message: "Please enter your password" }]}
       >
-        <Input.Password prefix={<LockOutlined />} placeholder="Password" />
+        <Input.Password prefix={<LockOutlined />} placeholder="Password" iconRender={(v) => v ? <EyeOutlined style={{ color: "rgba(255,255,255,0.35)" }} /> : <EyeInvisibleOutlined style={{ color: "rgba(255,255,255,0.35)" }} />} />
       </Form.Item>
 
       <Form.Item>
@@ -148,7 +149,7 @@ export default function LandingPage() {
           { min: 6, message: "Password must be at least 6 characters" },
         ]}
       >
-        <Input.Password prefix={<LockOutlined />} placeholder="Password" />
+        <Input.Password prefix={<LockOutlined />} placeholder="Password" iconRender={(v) => v ? <EyeOutlined style={{ color: "rgba(255,255,255,0.35)" }} /> : <EyeInvisibleOutlined style={{ color: "rgba(255,255,255,0.35)" }} />} />
       </Form.Item>
 
       <Form.Item
@@ -166,7 +167,7 @@ export default function LandingPage() {
           }),
         ]}
       >
-        <Input.Password prefix={<LockOutlined />} placeholder="Confirm Password" />
+        <Input.Password prefix={<LockOutlined />} placeholder="Confirm Password" iconRender={(v) => v ? <EyeOutlined style={{ color: "rgba(255,255,255,0.35)" }} /> : <EyeInvisibleOutlined style={{ color: "rgba(255,255,255,0.35)" }} />} />
       </Form.Item>
 
       <Form.Item>
@@ -203,26 +204,22 @@ export default function LandingPage() {
         <div
           style={{
             width: "100%",
-            maxWidth: 1200,
+            maxWidth: 1400,
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: 48,
+            gridTemplateColumns: "3fr 3fr",
+            gap: 0,
             alignItems: "center",
           }}
         >
           {/* Left Column - Branding */}
-          <div style={{ textAlign: "center", padding: "48px 24px" }}>
-            <Title
-              level={1}
-              style={{
-                color: "#FF2D7E",
-                fontSize: 64,
-                marginBottom: 24,
-                fontWeight: 800,
-              }}
-            >
-              Karaokee
-            </Title>
+          <div style={{ textAlign: "center" }}>
+            <Image
+              src="/Logo2.svg"
+              alt="Karaokee"
+              width={1100}
+              height={1100}
+              style={{ maxWidth: "100%", height: "auto", marginBottom: 1 }}
+            />
             <Text
               style={{
                 color: "#00C2FF",
@@ -233,19 +230,10 @@ export default function LandingPage() {
             >
               Your night. Your songs.
             </Text>
-            <div
-              style={{
-                marginTop: 48,
-                fontSize: 80,
-                opacity: 0.3,
-              }}
-            >
-              🎤
-            </div>
           </div>
 
           {/* Right Column - Auth Forms */}
-          <Card style={{ maxWidth: 500, width: "100%", margin: "0 auto" }}>
+          <Card style={{ width: "100%", margin: "0 auto", padding: "16px 8px" }}>
             {error && (
               <Alert
                 description={error}
