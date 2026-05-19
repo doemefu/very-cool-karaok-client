@@ -44,8 +44,8 @@ export default function WaitingLobby({ sessionName, sessionDescription, gamePin,
         <div style={{ width: 160 }} />
       </div>
 
-      <div style={{ flex: 1, display: "flex", alignItems: "center", padding: "24px", minHeight: "calc(100vh - 56px)" }}>
-        <div style={{ maxWidth: 1400, margin: "0 auto", width: "100%", display: "grid", gridTemplateColumns: "2fr 3fr", gap: 0, alignItems: "center" }}>
+      <div style={{ flex: 1, display: "flex", alignItems: "center", padding: "12px 16px", minHeight: "calc(100vh - 56px)" }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto", width: "100%", display: "grid", gridTemplateColumns: "2fr 3fr", gap: 0, alignItems: "center" }}>
 
           {/* Left — Logo */}
           <div style={{ textAlign: "center" }}>
@@ -53,45 +53,45 @@ export default function WaitingLobby({ sessionName, sessionDescription, gamePin,
           </div>
 
           {/* Right — Session info */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <div style={{ textAlign: "center" }}>
-              <Title level={2} style={{ color: "#FFFFFF", margin: 0, fontSize: 28, fontWeight: 700 }}>
+              <Title level={3} style={{ color: "#FFFFFF", margin: 0, fontSize: 22, fontWeight: 700 }}>
                 {sessionName || "Karaoke Session"}
               </Title>
               {sessionDescription && (
-                <Text style={{ color: "rgba(255,255,255,0.65)", fontSize: 15, display: "block", marginTop: 6 }}>
+                <Text style={{ color: "rgba(255,255,255,0.65)", fontSize: 13, display: "block", marginTop: 4 }}>
                   {sessionDescription}
                 </Text>
               )}
-              <Text style={{ color: "rgba(255,255,255,0.45)", fontSize: 15, display: "block", marginTop: 8 }}>
+              <Text style={{ color: "rgba(255,255,255,0.45)", fontSize: 13, display: "block", marginTop: 6 }}>
                 {isAdmin ? "Everyone ready? Let's get this party started!" : "Waiting for the party to begin..."}
               </Text>
             </div>
 
             {gamePin && (
-              <div style={{ background: "rgba(255, 45, 126, 0.08)", border: "1px solid rgba(255, 45, 126, 0.30)", borderRadius: 12, padding: "16px 40px", textAlign: "center" }}>
-                <Text style={{ color: "rgba(255,255,255,0.45)", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", display: "block", marginBottom: 4 }}>
+              <div style={{ background: "rgba(255, 45, 126, 0.08)", border: "1px solid rgba(255, 45, 126, 0.30)", borderRadius: 12, padding: "12px 28px", textAlign: "center" }}>
+                <Text style={{ color: "rgba(255,255,255,0.45)", fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", display: "block", marginBottom: 4 }}>
                   Join with PIN
                 </Text>
-                <Text copyable style={{ color: "#FF2D7E", fontSize: 34, fontWeight: 800, letterSpacing: "0.22em" }}>
+                <Text copyable style={{ color: "#FF2D7E", fontSize: 28, fontWeight: 800, letterSpacing: "0.22em" }}>
                   {gamePin}
                 </Text>
               </div>
             )}
 
-            <div style={{ background: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(255, 255, 255, 0.08)", borderRadius: 12, padding: "16px 24px" }}>
-              <Text style={{ color: "rgba(255,255,255,0.6)", fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", display: "block", marginBottom: 12 }}>
+            <div style={{ background: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(255, 255, 255, 0.08)", borderRadius: 12, padding: "12px 16px" }}>
+              <Text style={{ color: "rgba(255,255,255,0.6)", fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", display: "block", marginBottom: 10 }}>
                 Participants{" "}
                 <Badge count={participants.length} style={{ backgroundColor: "#FF2D7E" }} />
               </Text>
               {participants.length === 0 ? (
-                <Text style={{ color: "rgba(255,255,255,0.25)", fontSize: 13 }}>No participants yet...</Text>
+                <Text style={{ color: "rgba(255,255,255,0.25)", fontSize: 12 }}>No participants yet...</Text>
               ) : (
-                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
                   {participants.map((p) => (
-                    <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <Avatar size={30} icon={<UserOutlined />} style={{ background: "rgba(255, 45, 126, 0.3)", flexShrink: 0 }} />
-                      <Text style={{ color: "#FFFFFF", fontSize: 14 }}>{p.username}</Text>
+                    <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <Avatar size={24} icon={<UserOutlined />} style={{ background: "rgba(255, 45, 126, 0.3)", flexShrink: 0 }} />
+                      <Text style={{ color: "#FFFFFF", fontSize: 13 }}>{p.username}</Text>
                     </div>
                   ))}
                 </div>
@@ -103,7 +103,7 @@ export default function WaitingLobby({ sessionName, sessionDescription, gamePin,
             )}
 
             {isAdmin && (
-              <Button type="primary" size="large" loading={startingSession} onClick={onStart} style={{ height: 56, fontSize: 18, fontWeight: 600 }}>
+              <Button type="primary" size="middle" loading={startingSession} onClick={onStart} style={{ height: 44, fontSize: 15, fontWeight: 600 }}>
                 Start the Party
               </Button>
             )}

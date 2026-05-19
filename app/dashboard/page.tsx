@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { Avatar, Badge, Button, Dropdown, Flex, Layout, Tabs, Typography } from 'antd';
 import { LockOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
 import useLocalStorage from '@/hooks/useLocalStorage';
 import { useApi } from '@/hooks/useApi';
 import { Session, SessionStatus } from '@/types/session';
@@ -185,16 +184,8 @@ export default function Dashboard() {
         </Dropdown>
       </Header>
 
-      <Content style={{ padding: '24px', display: 'flex', alignItems: 'stretch', minHeight: 'calc(100vh - 64px)' }}>
-        <div style={{ maxWidth: 1400, margin: '0 auto', width: '100%', display: 'grid', gridTemplateColumns: '2fr 3fr', gap: 0, alignItems: 'center' }}>
-
-          {/* Left — Logo */}
-          <div style={{ textAlign: 'center' }}>
-            <Image src="/Logo2.svg" alt="Karaokee" width={1100} height={1100} style={{ maxWidth: '100%', height: 'auto' }} />
-          </div>
-
-          {/* Right — Actions + History */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+      <Content style={{ padding: '24px', display: 'flex', justifyContent: 'center', minHeight: 'calc(100vh - 64px)' }}>
+        <div style={{ maxWidth: 700, width: '100%', display: 'flex', flexDirection: 'column', gap: 24 }}>
             {/* Action cards */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
               <div
@@ -217,8 +208,6 @@ export default function Dashboard() {
             <div style={{ background: '#1A1A2E', borderRadius: 12, padding: 24, border: '1px solid rgba(255,255,255,0.08)' }}>
               <Tabs items={tabItems} />
             </div>
-          </div>
-
         </div>
       </Content>
     </Layout>

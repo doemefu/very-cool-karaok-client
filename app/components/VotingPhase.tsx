@@ -175,7 +175,7 @@ export default function VotingPhase({
     >
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         {secondsLeft !== null && (
-          <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}>
+          <div style={{ display: "flex", justifyContent: "center", padding: "24px 0 16px" }}>
             <Progress
               type="circle"
               percent={timerPercent}
@@ -186,7 +186,7 @@ export default function VotingPhase({
             />
           </div>
         )}
-        <Title level={1} style={{ color: "#FFFFFF", marginBottom: 16 }}>
+        <Title level={1} style={{ color: "#FFFFFF", marginBottom: 24, marginTop: 8, textAlign: "center" }}>
           Vote for the next song!
         </Title>
 
@@ -198,7 +198,7 @@ export default function VotingPhase({
         <div style={{ display: "grid", gridTemplateColumns: "1fr 280px", gap: 24 }}>
 
           {/* Song Cards */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 16, alignContent: "start" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", alignContent: "start" }}>
             {candidates.map((song) => {
               const isVoted = votedSongId === song.id;
               const votePercentage = ((song.currentVoteCount ?? 0) / maxVotes) * 100;
@@ -212,16 +212,17 @@ export default function VotingPhase({
                       : "#1A1A2E",
                     border: isVoted ? "2px solid #FF2D7E" : "1px solid rgba(255,255,255,0.1)",
                     borderRadius: 8,
-                    padding: 16,
+                    padding: 14,
+                    flex: "0 0 240px",
                   }}
                 >
-                  <div style={{ marginBottom: 16 }}>
+                  <div style={{ marginBottom: 10 }}>
                     <Text strong style={{ color: "#FFFFFF", fontSize: 16, display: "block", marginBottom: 4 }}>
                       {song.title}
                     </Text>
                     <Text style={{ color: "rgba(255,255,255,0.65)" }}>{song.artist}</Text>
                     {song.addedBy && (
-                      <Text style={{ color: "rgba(255,255,255,0.35)", fontSize: 12 }}>{song.addedBy.username}</Text>
+                      <Text style={{ color: "rgba(255,255,255,0.35)", fontSize: 12, display: "block" }}>{song.addedBy.username}</Text>
                     )}
                   </div>
 
@@ -230,7 +231,7 @@ export default function VotingPhase({
                     showInfo={false}
                     strokeColor="#00C2FF"
                     railColor="rgba(255,255,255,0.1)"
-                    style={{ marginBottom: 12 }}
+                    style={{ marginBottom: 10 }}
                   />
 
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -262,7 +263,7 @@ export default function VotingPhase({
           >
             <div>
               {sortedCandidates.map((song, index) => (
-                <div key={song.id} style={{ borderBottom: index < sortedCandidates.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none", padding: "12px 0", display: "flex", alignItems: "center", gap: 12 }}>
+                <div key={song.id} style={{ borderBottom: index < sortedCandidates.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none", padding: "8px 0", display: "flex", alignItems: "center", gap: 12 }}>
                   <div style={{
                     width: 32, height: 32, borderRadius: "50%", flexShrink: 0,
                     background: index === 0 ? "#FFD700" : index === 1 ? "#C0C0C0" : index === 2 ? "#CD7F32" : "#2A2A3E",

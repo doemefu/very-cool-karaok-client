@@ -6,7 +6,6 @@ import { useSessionStatus } from "@/hooks/useSessionStatus";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { Layout, Button, Typography, Spin, Avatar, Badge } from "antd";
 import { ArrowLeftOutlined, TrophyOutlined, UserOutlined } from "@ant-design/icons";
-import Image from "next/image";
 
 const { Header, Content } = Layout;
 const { Text, Title } = Typography;
@@ -54,19 +53,7 @@ export default function SessionReviewPage() {
 
       <Layout style={{ background: "transparent", height: "calc(100vh - 56px)", overflow: "hidden" }}>
 
-        {/* Left — Logo */}
-        <Layout.Sider
-          width={620}
-          style={{
-            background: "transparent",
-          }}
-        >
-          <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: "8px" }}>
-            <Image src="/Logo2.svg" alt="Karaokee" width={1100} height={1100} style={{ maxWidth: "100%", height: "auto" }} />
-          </div>
-        </Layout.Sider>
-
-        <Content style={{ padding: "0 40px", overflowY: "auto", display: "flex", flexDirection: "column" }}>
+<Content style={{ padding: "0 40px", overflowY: "auto", display: "flex", flexDirection: "column" }}>
           <div style={{ maxWidth: 720, margin: "0 auto", width: "100%", paddingTop: "clamp(20px, 10vh, 80px)", paddingBottom: 40 }}>
 
             <div style={{ textAlign: "center", marginBottom: 40 }}>
