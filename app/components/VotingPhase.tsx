@@ -153,7 +153,7 @@ export default function VotingPhase({
             )}
             <div style={{ marginTop: 8 }}>
               <Text style={{ color: "rgba(255,255,255,0.6)", fontSize: 14 }}>
-                {winnerSong.currentVoteCount ?? 0} votes
+                {winnerSong.currentVoteCount ?? 0} {winnerSong.currentVoteCount === 1 ? "vote" : "votes"}
               </Text>
             </div>
           </div>
@@ -163,6 +163,7 @@ export default function VotingPhase({
   }
 
   return (
+    <>
     <div
       style={{
         position: "fixed",
@@ -287,5 +288,6 @@ export default function VotingPhase({
         </div>
       </div>
     </div>
+    </>
   );
 }

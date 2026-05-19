@@ -190,6 +190,7 @@ export default function Dashboard() {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
               <div
                 onClick={() => router.push('/create-session')}
+                className="shine-card"
                 style={{ textAlign: 'center', cursor: 'pointer', background: 'linear-gradient(135deg, #FF2D7E 0%, #C91F5E 100%)', borderRadius: 8, padding: '24px 16px' }}
               >
                 <Title level={4} style={{ color: '#FFFFFF', marginBottom: 4 }}>Create a Session</Title>
@@ -197,6 +198,7 @@ export default function Dashboard() {
               </div>
               <div
                 onClick={() => router.push('/join-session')}
+                className="shine-card"
                 style={{ textAlign: 'center', cursor: 'pointer', background: 'linear-gradient(135deg, #00C2FF 0%, #0091C7 100%)', borderRadius: 8, padding: '24px 16px' }}
               >
                 <Title level={4} style={{ color: '#FFFFFF', marginBottom: 4 }}>Join a Session</Title>
