@@ -11,7 +11,7 @@ import { UserOutlined, LockOutlined, EyeOutlined, EyeInvisibleOutlined } from "@
 import Image from "next/image";
 
 const { Content } = Layout;
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 interface RegisterFormValues {
   username: string;

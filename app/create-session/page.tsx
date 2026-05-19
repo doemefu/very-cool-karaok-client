@@ -100,7 +100,7 @@ export default function CreateSession() {
             >
               <Steps
                 current={currentStep}
-                items={[0, 1, 2].map((i, _) => {
+                items={[0, 1, 2].map((i) => {
                   const labels = ["Setup", "Session Created", "Add First Song"];
                   const done = currentStep > i;
                   const active = currentStep === i;
@@ -176,7 +176,7 @@ export default function CreateSession() {
                     }}
                   >
                     <Text
-                      copyable={{ icon: [<CopyOutlined style={{ fontSize: 28, color: "#00C2FF" }} />, <CheckOutlined style={{ fontSize: 28, color: "#52c41a" }} />] }}
+                      copyable={{ icon: [<CopyOutlined key="copy" style={{ fontSize: 28, color: "#00C2FF" }} />, <CheckOutlined key="copied" style={{ fontSize: 28, color: "#52c41a" }} />] }}
                       style={{
                         color: "#FFFFFF",
                         fontSize: 64,
