@@ -195,8 +195,7 @@ const handleStartSession = async () => {
             bordered
             column={1}
             size="middle"
-            labelStyle={{ background: "#0D0D1A", color: "rgba(255,255,255,0.85)", fontWeight: 600, width: "30%" }}
-            contentStyle={{ background: "#1A1A2E", color: "#FFFFFF" }}
+            styles={{ label: { background: "#0D0D1A", color: "rgba(255,255,255,0.85)", fontWeight: 600, width: "30%" }, content: { background: "#1A1A2E", color: "#FFFFFF" } }}
             style={{ background: "#1A1A2E" }}
           >
             <Descriptions.Item label="Name">{sessionName}</Descriptions.Item>
