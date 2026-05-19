@@ -84,7 +84,7 @@ function JoinSessionContent() {
         >
           Back to Dashboard
         </Button>
-        <Title level={3} style={{ margin: 0, color: "#FF2D7E" }}>
+        <Title level={4} style={{ margin: 0, color: "#FF2D7E" }}>
           Join a Session
         </Title>
       </Header>
@@ -129,7 +129,7 @@ function JoinSessionContent() {
           {step === "pin" && (
             <Card>
               <div style={{ textAlign: "center", padding: "48px 24px" }}>
-                <Title level={2} style={{ color: "#FFFFFF", marginBottom: 8 }}>
+                <Title level={3} style={{ color: "#FFFFFF", marginBottom: 8 }}>
                   Enter Session PIN
                 </Title>
                 <Text
@@ -187,7 +187,7 @@ function JoinSessionContent() {
           {step === "song-selection" && (
             <Card>
               <div style={{ padding: "24px 0" }}>
-                <Title level={2} style={{ color: "#FFFFFF", marginBottom: 8 }}>
+                <Title level={3} style={{ color: "#FFFFFF", marginBottom: 8 }}>
                   Add a Song First
                 </Title>
                 <Text

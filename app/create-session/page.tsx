@@ -68,7 +68,7 @@ export default function CreateSession() {
         >
           Back to Dashboard
         </Button>
-        <Title level={3} style={{ margin: 0, color: "#FF2D7E" }}>
+        <Title level={4} style={{ margin: 0, color: "#FF2D7E" }}>
           Create New Session
         </Title>
       </Header>
@@ -100,7 +100,7 @@ export default function CreateSession() {
             >
               <Steps
                 current={currentStep}
-                items={[0, 1, 2].map((i, _, arr) => {
+                items={[0, 1, 2].map((i, _) => {
                   const labels = ["Setup", "Session Created", "Add First Song"];
                   const done = currentStep > i;
                   const active = currentStep === i;
@@ -202,7 +202,7 @@ export default function CreateSession() {
 
               {currentStep === 2 && (
                 <div style={{ padding: "8px 0" }}>
-                  <Title level={4} style={{ color: "#FFFFFF", marginBottom: 8 }}>
+                  <Title level={3} style={{ color: "#FFFFFF", marginBottom: 8 }}>
                     Add a song to your queue
                   </Title>
                   <Text

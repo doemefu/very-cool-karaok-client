@@ -201,14 +201,14 @@ export default function Dashboard() {
                 onClick={() => router.push('/create-session')}
                 style={{ textAlign: 'center', cursor: 'pointer', background: 'linear-gradient(135deg, #FF2D7E 0%, #C91F5E 100%)', borderRadius: 8, padding: '24px 16px' }}
               >
-                <Title level={4} style={{ color: '#FFFFFF', marginBottom: 4 }}>Create a Party</Title>
+                <Title level={4} style={{ color: '#FFFFFF', marginBottom: 4 }}>Create a Session</Title>
                 <Text style={{ color: 'rgba(255,255,255,0.9)' }}>Start a new karaoke session</Text>
               </div>
               <div
                 onClick={() => router.push('/join-session')}
                 style={{ textAlign: 'center', cursor: 'pointer', background: 'linear-gradient(135deg, #00C2FF 0%, #0091C7 100%)', borderRadius: 8, padding: '24px 16px' }}
               >
-                <Title level={4} style={{ color: '#FFFFFF', marginBottom: 4 }}>Join a Party</Title>
+                <Title level={4} style={{ color: '#FFFFFF', marginBottom: 4 }}>Join a Session</Title>
                 <Text style={{ color: 'rgba(255,255,255,0.9)' }}>Enter a session PIN</Text>
               </div>
             </div>

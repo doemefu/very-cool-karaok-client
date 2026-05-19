@@ -66,8 +66,8 @@ export default function SessionReviewPage() {
           </div>
         </Layout.Sider>
 
-        <Content style={{ padding: "40px 24px", overflowY: "auto" }}>
-          <div style={{ maxWidth: 720, margin: "0 auto" }}>
+        <Content style={{ padding: "0 40px", overflowY: "auto", display: "flex", flexDirection: "column" }}>
+          <div style={{ maxWidth: 720, margin: "0 auto", width: "100%", paddingTop: "clamp(20px, 10vh, 80px)", paddingBottom: 40 }}>
 
             <div style={{ textAlign: "center", marginBottom: 40 }}>
               <div style={{ fontSize: 52, marginBottom: 12 }}>🎉</div>
