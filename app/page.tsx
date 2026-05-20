@@ -228,7 +228,7 @@ export default function LandingPage() {
           {/* Left Column - Branding */}
           <div style={{ textAlign: "center" }}>
             <Image
-              src="/Logo2.svg"
+              src="/Logo3.svg"
               alt="Karaokee"
               width={1100}
               height={1100}
