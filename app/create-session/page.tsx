@@ -6,8 +6,8 @@ import { useApi } from "@/hooks/useApi";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { ApplicationError } from "@/types/error";
 import { Session } from "@/types/session";
-import { Layout, Button, Input, Card, Steps, Typography, Form, Alert } from "antd";
-import { ArrowLeftOutlined } from "@ant-design/icons";
+import { Layout, Button, Input, Card, Steps, Typography, Form, Alert, ConfigProvider } from "antd";
+import { ArrowLeftOutlined, CopyOutlined, CheckOutlined } from "@ant-design/icons";
 import SongSearchContent from "@/components/SongSearchContent";
 
 const { Header, Content } = Layout;
@@ -68,23 +68,53 @@ export default function CreateSession() {
         >
           Back to Dashboard
         </Button>
-        <Title level={3} style={{ margin: 0, color: "#FF2D7E" }}>
+        <Title level={4} style={{ margin: 0, color: "#FF2D7E" }}>
           Create New Session
         </Title>
       </Header>
 
       <Content style={{ padding: "48px 24px" }}>
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
+
           {/* Steps */}
-          <Card style={{ marginBottom: 32 }}>
-            <Steps
-              current={currentStep}
-              items={[
-                { title: "Setup" },
-                { title: "Session Created" },
-                { title: "Add First Song" },
-              ]}
-            />
+          <Card
+            style={{
+              marginBottom: 32,
+              background: "#1A1A2E",
+              border: "1px solid rgba(255, 45, 126, 0.2)",
+            }}
+          >
+            <ConfigProvider
+              theme={{
+                token: {
+                  colorPrimary: "#FF2D7E",
+                  colorText: "#FFFFFF",
+                  colorTextDisabled: "rgba(255,255,255,0.35)",
+                  colorTextLabel: "rgba(255,255,255,0.55)",
+                  colorBorder: "rgba(255,255,255,0.35)",
+                },
+                components: {
+                  Steps: { navArrowColor: "rgba(255,255,255,0.35)" },
+                },
+              }}
+            >
+              <Steps
+                current={currentStep}
+                items={[0, 1, 2].map((i) => {
+                  const labels = ["Setup", "Session Created", "Add First Song"];
+                  const done = currentStep > i;
+                  const active = currentStep === i;
+                  return {
+                    title: <span style={{ color: done ? "#FF2D7E" : active ? "#FFFFFF" : "rgba(255,255,255,0.55)" }}>{labels[i]}</span>,
+                    icon: done ? (
+                      <span style={{ width: 32, height: 32, borderRadius: "50%", background: "#FF2D7E", display: "inline-flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF" }}>
+                        <CheckOutlined />
+                      </span>
+                    ) : undefined,
+                  };
+                })}
+              />
+            </ConfigProvider>
           </Card>
 
           {/* Main Form Card */}
@@ -145,33 +175,19 @@ export default function CreateSession() {
                       marginBottom: 16,
                     }}
                   >
-                    <Title
-                      level={1}
+                    <Text
+                      copyable={{ icon: [<CopyOutlined key="copy" style={{ fontSize: 28, color: "#00C2FF" }} />, <CheckOutlined key="copied" style={{ fontSize: 28, color: "#52c41a" }} />] }}
                       style={{
-                        margin: 0,
                         color: "#FFFFFF",
                         fontSize: 64,
                         letterSpacing: 16,
                         fontWeight: 700,
+                        display: "block",
                       }}
                     >
                       {pin}
-                    </Title>
+                    </Text>
                   </div>
-                  <Button
-                    type="default"
-                    size="large"
-                    block
-                    style={{
-                      marginTop: 16,
-                      background: "transparent",
-                      borderColor: "#00C2FF",
-                      color: "#00C2FF",
-                    }}
-                    onClick={() => navigator.clipboard.writeText(pin)}
-                  >
-                    Copy Party Pin
-                  </Button>
                   <Button
                     type="primary"
                     size="large"
@@ -186,7 +202,7 @@ export default function CreateSession() {
 
               {currentStep === 2 && (
                 <div style={{ padding: "8px 0" }}>
-                  <Title level={4} style={{ color: "#FFFFFF", marginBottom: 8 }}>
+                  <Title level={3} style={{ color: "#FFFFFF", marginBottom: 8 }}>
                     Add a song to your queue
                   </Title>
                   <Text

@@ -9,6 +9,7 @@ export interface UseSessionStatusResult {
   adminId: string;
   gamePin: string;
   sessionName: string;
+  sessionDescription: string;
   participants: Participant[];
   isLoading: boolean;
 }
@@ -22,6 +23,7 @@ export const useSessionStatus = (sessionId: string, userId: string): UseSessionS
   const [adminId, setAdminId] = useState("");
   const [gamePin, setGamePin] = useState("");
   const [sessionName, setSessionName] = useState("");
+  const [sessionDescription, setSessionDescription] = useState("");
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -32,6 +34,7 @@ export const useSessionStatus = (sessionId: string, userId: string): UseSessionS
     setAdminId(String(session.admin?.id ?? ""));
     setGamePin(session.gamePin ?? "");
     setSessionName(session.name ?? "");
+    setSessionDescription(session.description ?? "");
     setParticipants(session.participants ?? []);
   }, []);
 
@@ -107,5 +110,5 @@ export const useSessionStatus = (sessionId: string, userId: string): UseSessionS
     };
   }, [sessionId, client, connected, userId]);
 
-  return { status, isAdmin, adminId, gamePin, sessionName, participants, isLoading };
+  return { status, isAdmin, adminId, gamePin, sessionName, sessionDescription, participants, isLoading };
 };
