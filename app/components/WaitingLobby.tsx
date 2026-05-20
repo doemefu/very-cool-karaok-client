@@ -4,6 +4,7 @@ import { Button, Typography, Badge, Alert, Avatar } from "antd";
 import { ArrowLeftOutlined, UserOutlined } from "@ant-design/icons";
 import { Participant } from "@/types/session";
 import ParticipantLabel from "@/components/ParticipantLabel";
+import { HEADER_HEIGHT } from "@/constants/dimensions";
 
 const { Text, Title } = Typography;
 
@@ -31,7 +32,7 @@ export default function WaitingLobby({ sessionName, gamePin, participants, isAdm
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0 24px",
-          height: 56,
+          height: HEADER_HEIGHT,
         }}
       >
         <Button
