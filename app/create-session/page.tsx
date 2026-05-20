@@ -134,16 +134,21 @@ export default function CreateSession() {
                   <Form.Item
                     name="name"
                     label="Session Name"
-                    rules={[{ required: true, message: "Please enter a session name" }]}
+                    rules={[{ required: true, message: "Please enter a session name" },
+                      { max: 60, message: "Session name cannot exceed 60 characters" }]}
                   >
-                    <Input size="large" placeholder="Enter session name" />
+                    <Input size="large" placeholder="Enter session name" maxLength={60} />
                   </Form.Item>
 
-                  <Form.Item name="description" label="Description">
+                  <Form.Item name="description" label="Description"
+                      rules={[
+                        { max: 150, message: "Description cannot exceed 150 characters" }]}
+                  >
                     <TextArea
                       size="large"
                       placeholder="Add a description (optional)"
                       rows={4}
+                      maxLength={150}
                     />
                   </Form.Item>
 
