@@ -114,8 +114,6 @@ app/
 
 ## Illustrations
 
-<!-- TODO: add screenshots -->
-
 **Host:** Register → Create Session → get a PIN → waiting lobby → Start the Party → manage queue / trigger votes → End Session → Review screen.
 
 **Guest:** Log in → Join Session → enter PIN → add a song to the queue → watch lyrics, react, vote → Review screen.
@@ -153,4 +151,4 @@ For contribution guidelines see [contributions.md](./contributions.md).
 ## License
 
 This project was created as part of the Software Engineering course at the University of Zurich (SoPra FS26).  
-Licensed under the [MIT License](LICENSE). <!-- TODO: confirm license with team -->
+Licensed under the [MIT License](LICENSE).
