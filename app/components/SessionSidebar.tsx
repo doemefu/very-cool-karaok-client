@@ -4,6 +4,7 @@ import { Layout, Button, Typography, Tooltip, Badge, Avatar, Space } from "antd"
 import { DeleteOutlined, PlusOutlined, UserOutlined } from "@ant-design/icons";
 import { Song } from "@/types/song";
 import { Participant } from "@/types/session";
+import ParticipantLabel from "@/components/ParticipantLabel";
 import { SIDEBAR_WIDTH } from "@/constants/dimensions";
 
 const { Text } = Typography;
@@ -14,12 +15,13 @@ interface SessionSidebarProps {
   participants: Participant[];
   isAdmin: boolean;
   userId: string;
+  adminId: string;
   onAddSong: () => void;
   onDeleteSong: (songId: number) => void;
   onSkipSong: () => void;
 }
 
-export default function SessionSidebar({ queue, currentSong, participants, isAdmin, userId, onAddSong, onDeleteSong, onSkipSong }: SessionSidebarProps) {
+export default function SessionSidebar({ queue, currentSong, participants, isAdmin, userId, adminId, onAddSong, onDeleteSong, onSkipSong }: SessionSidebarProps) {
   return (
     <Layout.Sider
       width={SIDEBAR_WIDTH}
@@ -122,30 +124,29 @@ export default function SessionSidebar({ queue, currentSong, participants, isAdm
             {participants.length === 0 ? (
               <Text style={{ color: "rgba(255,255,255,0.3)" }}>No one here yet</Text>
             ) : (
-              participants.map((p) => (
-                <div
-                  key={p.id}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 10,
-                    marginBottom: 8,
-                    padding: "6px 8px",
-                    borderRadius: 8,
-                    background: String(p.id) === String(userId) ? "rgba(0, 194, 255, 0.08)" : "transparent",
-                  }}
-                >
-                  <Avatar size={28} icon={<UserOutlined />} style={{ background: "rgba(0, 194, 255, 0.3)", flexShrink: 0 }} />
-                  <Text style={{ color: "#FFFFFF", fontSize: 13 }}>
-                    {p.username}
-                    {String(p.id) === String(userId) && (
-                      <span style={{ color: "#00C2FF", marginLeft: 6, fontSize: 11 }}>
-                        {isAdmin ? "(host)" : "(you)"}
-                      </span>
-                    )}
-                  </Text>
-                </div>
-              ))
+              participants.map((p) => {
+                const isMe = String(p.id) === String(userId);
+                return (
+                  <div
+                    key={p.id}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 10,
+                      marginBottom: 8,
+                      padding: "6px 8px",
+                      borderRadius: 8,
+                      background: isMe ? "rgba(0, 194, 255, 0.08)" : "transparent",
+                    }}
+                  >
+                    <Avatar size={28} icon={<UserOutlined />} style={{ background: "rgba(0, 194, 255, 0.3)", flexShrink: 0 }} />
+                    <Text style={{ color: "#FFFFFF", fontSize: 13 }}>
+                      {p.username}
+                      <ParticipantLabel participantId={p.id} userId={userId} adminId={adminId} />
+                    </Text>
+                  </div>
+                );
+              })
             )}
           </div>
         </div>
