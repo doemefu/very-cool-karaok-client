@@ -110,5 +110,5 @@ export const useSessionStatus = (sessionId: string, userId: string): UseSessionS
     };
   }, [sessionId, client, connected, userId]);
 
-  return { status, isAdmin, gamePin, sessionName, sessionDescription, participants, isLoading };
+  return { status, isAdmin, adminId, gamePin, sessionName, sessionDescription, participants, isLoading };
 };
