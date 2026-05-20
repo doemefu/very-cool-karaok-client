@@ -36,7 +36,7 @@ export default function SessionPage() {
   const [startingSession, setStartingSession] = useState(false);
   const [sessionModalOpen, setSessionModalOpen] = useState(false);
 
-  const { status, isAdmin, gamePin, sessionName, adminId, sessionDescription, participants, isLoading: sessionLoading } =
+  const { status, isAdmin, adminId, gamePin, sessionName, sessionDescription, participants, isLoading: sessionLoading } =
     useSessionStatus(sessionId, userId);
 
   useEffect(() => {
@@ -123,8 +123,6 @@ const handleStartSession = async () => {
         gamePin={gamePin}
         participants={participants}
         isAdmin={isAdmin}
-        userId={userId ?? ""}
-        adminId={adminId}
         error={error}
         startingSession={startingSession}
         onStart={handleStartSession}

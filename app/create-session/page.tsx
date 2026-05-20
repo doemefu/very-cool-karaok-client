@@ -68,13 +68,14 @@ export default function CreateSession() {
         >
           Back to Dashboard
         </Button>
-        <Title level={3} style={{ margin: 0, color: "#FF2D7E" }}>
+        <Title level={4} style={{ margin: 0, color: "#FF2D7E" }}>
           Create New Session
         </Title>
       </Header>
 
       <Content style={{ padding: "48px 24px" }}>
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
+
           {/* Steps */}
           <Card
             style={{
@@ -175,7 +176,7 @@ export default function CreateSession() {
                     }}
                   >
                     <Text
-                      copyable={{ icon: [<CopyOutlined key="copy" style={{ fontSize: 28, color: "#00C2FF" }} />, <CheckOutlined key="check" style={{ fontSize: 28, color: "#52c41a" }} />] }}
+                      copyable={{ icon: [<CopyOutlined key="copy" style={{ fontSize: 28, color: "#00C2FF" }} />, <CheckOutlined key="copied" style={{ fontSize: 28, color: "#52c41a" }} />] }}
                       style={{
                         color: "#FFFFFF",
                         fontSize: 64,
@@ -201,7 +202,7 @@ export default function CreateSession() {
 
               {currentStep === 2 && (
                 <div style={{ padding: "8px 0" }}>
-                  <Title level={4} style={{ color: "#FFFFFF", marginBottom: 8 }}>
+                  <Title level={3} style={{ color: "#FFFFFF", marginBottom: 8 }}>
                     Add a song to your queue
                   </Title>
                   <Text
