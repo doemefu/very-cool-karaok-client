@@ -34,7 +34,7 @@ export default function ChangePassword() {
       setTimeout(() => router.push("/dashboard"), 1500);
     } catch (err: unknown) {
       const status = (err as ApplicationError).status;
-      if (status === 400) {
+      if (status === 401) {
         setError("Current password is incorrect.");
       } else {
         setError("Something went wrong. Please try again.");
