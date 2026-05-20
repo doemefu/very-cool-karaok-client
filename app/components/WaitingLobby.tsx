@@ -19,7 +19,7 @@ interface WaitingLobbyProps {
   onBack: () => void;
 }
 
-export default function WaitingLobby({ sessionName, sessionDescription, gamePin, participants, isAdmin, error, startingSession, onStart, onBack }: WaitingLobbyProps) {
+export default function WaitingLobby({ sessionName, sessionDescription, gamePin, participants, isAdmin, userId, adminId, error, startingSession, onStart, onBack }: WaitingLobbyProps) {
   return (
     <div style={{ minHeight: "100vh", background: "#0D0D1A", display: "flex", flexDirection: "column" }}>
       <div

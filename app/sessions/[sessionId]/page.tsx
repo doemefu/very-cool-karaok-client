@@ -17,9 +17,9 @@ import { ApplicationError } from "@/types/error";
 import YouTubePlayer from "../../components/YouTubePlayer";
 import WaitingLobby from "../../components/WaitingLobby";
 import SessionSidebar from "../../components/SessionSidebar";
-import { HEADER_HEIGHT } from "@/constants/dimensions";
 import { Layout, Button, Typography, Tooltip, Badge, Alert, Spin, Space, Popconfirm, Modal, Descriptions } from "antd";
 import { ArrowLeftOutlined, PauseCircleOutlined, PlayCircleOutlined, PoweroffOutlined, InfoCircleOutlined } from "@ant-design/icons";
+import { HEADER_HEIGHT } from "@/constants/dimensions";
 
 const { Header, Content } = Layout;
 const { Text } = Typography;
@@ -196,8 +196,7 @@ const handleStartSession = async () => {
             bordered
             column={1}
             size="middle"
-            labelStyle={{ background: "#0D0D1A", color: "rgba(255,255,255,0.85)", fontWeight: 600, width: "30%" }}
-            contentStyle={{ background: "#1A1A2E", color: "#FFFFFF" }}
+            styles={{ label: { background: "#0D0D1A", color: "rgba(255,255,255,0.85)", fontWeight: 600, width: "30%" }, content: { background: "#1A1A2E", color: "#FFFFFF" } }}
             style={{ background: "#1A1A2E" }}
           >
             <Descriptions.Item label="Name">{sessionName}</Descriptions.Item>
