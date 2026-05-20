@@ -165,7 +165,7 @@ export default function SessionReviewPage() {
 
             {/* Left — Logo */}
             <div style={{ textAlign: "center" }}>
-              <Image src="/Logo2.svg" alt="Karaokee" width={1100} height={1100} style={{ maxWidth: "100%", height: "auto" }} />
+              <Image src="/Logo3.svg" alt="Karaokee" width={1100} height={1100} style={{ maxWidth: "100%", height: "auto" }} />
             </div>
 
             {/* Right — Content */}
