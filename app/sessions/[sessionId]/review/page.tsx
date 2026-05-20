@@ -249,30 +249,33 @@ export default function SessionReviewPage() {
           {participants.length === 0 ? (
             <Text style={{ color: "rgba(255,255,255,0.3)" }}>No participants</Text>
           ) : (
-            participants.map((p) => (
-              <div
-                key={p.id}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  marginBottom: 8,
-                  padding: "6px 8px",
-                  borderRadius: 8,
-                  background: String(p.id) === String(userId) ? "rgba(0, 194, 255, 0.08)" : "transparent",
-                }}
-              >
-                <Avatar size={28} icon={<UserOutlined />} style={{ background: "rgba(0, 194, 255, 0.3)", flexShrink: 0 }} />
-                <Text style={{ color: "#FFFFFF", fontSize: 13 }}>
-                  {p.username}
-                  {String(p.id) === String(userId) && (
-                    <span style={{ color: "#00C2FF", marginLeft: 6, fontSize: 11 }}>
-                      {isAdmin ? "(host)" : "(you)"}
-                    </span>
-                  )}
-                </Text>
-              </div>
-            ))
+            participants.map((p) => {
+              const isMe = String(p.id) === String(userId);
+              return (
+                <div
+                  key={p.id}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 10,
+                    marginBottom: 8,
+                    padding: "6px 8px",
+                    borderRadius: 8,
+                    background: isMe ? "rgba(0, 194, 255, 0.08)" : "transparent",
+                  }}
+                >
+                  <Avatar size={28} icon={<UserOutlined />} style={{ background: "rgba(0, 194, 255, 0.3)", flexShrink: 0 }} />
+                  <Text style={{ color: "#FFFFFF", fontSize: 13 }}>
+                    {p.username}
+                    {isMe && (
+                      <span style={{ color: "#00C2FF", marginLeft: 6, fontSize: 11 }}>
+                        {isAdmin ? "(host)" : "(you)"}
+                      </span>
+                    )}
+                  </Text>
+                </div>
+              );
+            })
           )}
         </Layout.Sider>
       </Layout>
