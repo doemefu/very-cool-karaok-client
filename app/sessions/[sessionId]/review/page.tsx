@@ -6,6 +6,8 @@ import { useSessionStatus } from "@/hooks/useSessionStatus";
 import useLocalStorage from "@/hooks/useLocalStorage";
 import { Layout, Button, Typography, Spin, Avatar, Badge } from "antd";
 import { ArrowLeftOutlined, TrophyOutlined, UserOutlined } from "@ant-design/icons";
+import ParticipantLabel from "@/components/ParticipantLabel";
+import { HEADER_HEIGHT } from "@/constants/dimensions";
 
 const { Header, Content } = Layout;
 const { Text, Title } = Typography;
@@ -16,7 +18,7 @@ export default function SessionReviewPage() {
   const { clear: clearSessionId } = useLocalStorage<string>("sessionId", "");
   const { value: userId } = useLocalStorage<string>("id", "");
   const { reviewSongs, isLoading } = useSessionReview(sessionId, true);
-  const { participants, isAdmin } = useSessionStatus(sessionId, userId ?? "");
+  const { participants, adminId } = useSessionStatus(sessionId, userId ?? "");
 
   const handleBackToDashboard = () => {
     clearSessionId();
@@ -33,7 +35,7 @@ export default function SessionReviewPage() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0 24px",
-          height: 56,
+          height: HEADER_HEIGHT,
         }}
       >
         <Button
@@ -51,7 +53,7 @@ export default function SessionReviewPage() {
         <div style={{ width: 160 }} />
       </Header>
 
-      <Layout style={{ background: "transparent", height: "calc(100vh - 56px)", overflow: "hidden" }}>
+      <Layout style={{ background: "transparent", height: `calc(100vh - ${HEADER_HEIGHT}px)`, overflow: "hidden" }}>
         <Content style={{ padding: "40px 24px", overflowY: "auto" }}>
           <div style={{ maxWidth: 720, margin: "0 auto" }}>
 
@@ -134,30 +136,29 @@ export default function SessionReviewPage() {
           {participants.length === 0 ? (
             <Text style={{ color: "rgba(255,255,255,0.3)" }}>No participants</Text>
           ) : (
-            participants.map((p) => (
-              <div
-                key={p.id}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  marginBottom: 8,
-                  padding: "6px 8px",
-                  borderRadius: 8,
-                  background: String(p.id) === String(userId) ? "rgba(0, 194, 255, 0.08)" : "transparent",
-                }}
-              >
-                <Avatar size={28} icon={<UserOutlined />} style={{ background: "rgba(0, 194, 255, 0.3)", flexShrink: 0 }} />
-                <Text style={{ color: "#FFFFFF", fontSize: 13 }}>
-                  {p.username}
-                  {String(p.id) === String(userId) && (
-                    <span style={{ color: "#00C2FF", marginLeft: 6, fontSize: 11 }}>
-                      {isAdmin ? "(host)" : "(you)"}
-                    </span>
-                  )}
-                </Text>
-              </div>
-            ))
+            participants.map((p) => {
+              const isMe = String(p.id) === String(userId);
+              return (
+                <div
+                  key={p.id}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 10,
+                    marginBottom: 8,
+                    padding: "6px 8px",
+                    borderRadius: 8,
+                    background: isMe ? "rgba(0, 194, 255, 0.08)" : "transparent",
+                  }}
+                >
+                  <Avatar size={28} icon={<UserOutlined />} style={{ background: "rgba(0, 194, 255, 0.3)", flexShrink: 0 }} />
+                  <Text style={{ color: "#FFFFFF", fontSize: 13 }}>
+                    {p.username}
+                    <ParticipantLabel participantId={p.id} userId={userId ?? ""} adminId={adminId} />
+                  </Text>
+                </div>
+              );
+            })
           )}
         </Layout.Sider>
       </Layout>
