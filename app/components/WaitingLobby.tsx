@@ -4,6 +4,8 @@ import { Button, Typography, Badge, Alert, Avatar } from "antd";
 import { ArrowLeftOutlined, UserOutlined } from "@ant-design/icons";
 import Image from "next/image";
 import { Participant } from "@/types/session";
+import { HEADER_HEIGHT } from "@/constants/dimensions";
+import ParticipantLabel from "@/components/ParticipantLabel";
 
 const { Text, Title } = Typography;
 
@@ -13,6 +15,8 @@ interface WaitingLobbyProps {
   gamePin: string;
   participants: Participant[];
   isAdmin: boolean;
+  userId: string;
+  adminId: string;
   error: string;
   startingSession: boolean;
   onStart: () => void;
@@ -30,7 +34,7 @@ export default function WaitingLobby({ sessionName, sessionDescription, gamePin,
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0 24px",
-          height: 56,
+          height: HEADER_HEIGHT,
         }}
       >
         <Button
@@ -88,12 +92,28 @@ export default function WaitingLobby({ sessionName, sessionDescription, gamePin,
                 <Text style={{ color: "rgba(255,255,255,0.25)", fontSize: 12 }}>No participants yet...</Text>
               ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-                  {participants.map((p) => (
-                    <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <Avatar size={24} icon={<UserOutlined />} style={{ background: "rgba(255, 45, 126, 0.3)", flexShrink: 0 }} />
-                      <Text style={{ color: "#FFFFFF", fontSize: 13 }}>{p.username}</Text>
-                    </div>
-                  ))}
+                  {participants.map((p) => {
+                    const isMe = String(p.id) === String(userId);
+                    return (
+                      <div
+                        key={p.id}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 8,
+                          padding: "3px 6px",
+                          borderRadius: 6,
+                          background: isMe ? "rgba(0, 194, 255, 0.08)" : "transparent",
+                        }}
+                      >
+                        <Avatar size={24} icon={<UserOutlined />} style={{ background: "rgba(255, 45, 126, 0.3)", flexShrink: 0 }} />
+                        <Text style={{ color: "#FFFFFF", fontSize: 13 }}>
+                          {p.username}
+                          <ParticipantLabel participantId={p.id} userId={userId} adminId={adminId} />
+                        </Text>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>

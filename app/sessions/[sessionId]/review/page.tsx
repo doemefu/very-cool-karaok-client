@@ -8,6 +8,8 @@ import useLocalStorage from "@/hooks/useLocalStorage";
 import { Layout, Button, Typography, Spin, Avatar, Badge } from "antd";
 import { ArrowLeftOutlined, TrophyOutlined, UserOutlined } from "@ant-design/icons";
 import Image from "next/image";
+import { HEADER_HEIGHT } from "@/constants/dimensions";
+import ParticipantLabel from "@/components/ParticipantLabel";
 
 const wrapStyles = `
   @keyframes wrapFadeIn {
@@ -34,7 +36,7 @@ export default function SessionReviewPage() {
   const { clear: clearSessionId } = useLocalStorage<string>("sessionId", "");
   const { value: userId } = useLocalStorage<string>("id", "");
   const { reviewSongs, isLoading } = useSessionReview(sessionId, true);
-  const { participants, isAdmin } = useSessionStatus(sessionId, userId ?? "");
+  const { participants, adminId } = useSessionStatus(sessionId, userId ?? "");
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -140,7 +142,7 @@ export default function SessionReviewPage() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0 24px",
-          height: 56,
+          height: HEADER_HEIGHT,
         }}
       >
         <Button
@@ -158,7 +160,7 @@ export default function SessionReviewPage() {
         <div style={{ width: 160 }} />
       </Header>
 
-      <Layout style={{ background: "transparent", height: "calc(100vh - 56px)", overflow: "hidden" }}>
+      <Layout style={{ background: "transparent", height: `calc(100vh - ${HEADER_HEIGHT}px)`, overflow: "hidden" }}>
 
         <Content style={{ padding: "12px 16px", display: "flex", alignItems: "center" }}>
           <div style={{ maxWidth: 1100, margin: "0 auto", width: "100%", display: "grid", gridTemplateColumns: "2fr 3fr", gap: 0, alignItems: "center" }}>
@@ -267,11 +269,7 @@ export default function SessionReviewPage() {
                   <Avatar size={28} icon={<UserOutlined />} style={{ background: "rgba(0, 194, 255, 0.3)", flexShrink: 0 }} />
                   <Text style={{ color: "#FFFFFF", fontSize: 13 }}>
                     {p.username}
-                    {isMe && (
-                      <span style={{ color: "#00C2FF", marginLeft: 6, fontSize: 11 }}>
-                        {isAdmin ? "(host)" : "(you)"}
-                      </span>
-                    )}
+                    <ParticipantLabel participantId={p.id} userId={userId ?? ""} adminId={adminId} />
                   </Text>
                 </div>
               );
