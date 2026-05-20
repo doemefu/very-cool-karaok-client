@@ -17,9 +17,9 @@ export const useVotingRound = (sessionId: string): { openRound: VotingRound | nu
     apiService
       .get<VotingRound[]>(`/sessions/${sessionId}/votingRounds`)
       .then((rounds) => {
-        if (!Array.isArray(rounds) || rounds.length === 0) return;
+        if (!Array.isArray(rounds)) return;
         const active = rounds.find((r) => r.status === "OPEN") ?? null;
-        setOpenRound((prev) => active ?? prev);
+        setOpenRound(active);
       })
       .catch((err) => {
         console.error("Failed to fetch voting rounds:", err);

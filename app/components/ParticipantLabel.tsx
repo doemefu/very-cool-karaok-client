@@ -1,3 +1,5 @@
+"use client";
+
 interface ParticipantLabelProps {
   participantId: number;
   userId: string;

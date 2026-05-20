@@ -74,7 +74,7 @@ export default function SessionReviewPage() {
       opacity: 0.8 + Math.random() * 0.2,
     }));
 
-    let rafId: number;
+    let rafId: number = 0;
     let done = false;
 
     const draw = () => {
@@ -112,7 +112,7 @@ export default function SessionReviewPage() {
     return () => {
       done = true;
       clearTimeout(timeout);
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
 

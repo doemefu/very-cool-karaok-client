@@ -153,4 +153,4 @@ For contribution guidelines see [contributions.md](./contributions.md).
 ## License
 
 This project was created as part of the Software Engineering course at the University of Zurich (SoPra FS26).  
-Licensed under the [MIT License](LICENSE). <!-- TODO: confirm license with team -->
+Licensed under the [MIT License](LICENSE).

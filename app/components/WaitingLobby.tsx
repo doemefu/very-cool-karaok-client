@@ -48,7 +48,7 @@ export default function WaitingLobby({ sessionName, sessionDescription, gamePin,
         <div style={{ width: 160 }} />
       </div>
 
-      <div style={{ flex: 1, display: "flex", alignItems: "center", padding: "12px 16px", minHeight: "calc(100vh - 56px)" }}>
+      <div style={{ flex: 1, display: "flex", alignItems: "center", padding: "12px 16px", minHeight: `calc(100vh - ${HEADER_HEIGHT}px)` }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", width: "100%", display: "grid", gridTemplateColumns: "2fr 3fr", gap: 0, alignItems: "center" }}>
 
           {/* Left — Logo */}
