@@ -184,45 +184,32 @@ export default function Dashboard() {
         </Dropdown>
       </Header>
 
-      <Content style={{ padding: '48px 24px' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-
-          {/* Action cards */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24, marginBottom: 48 }}>
-            <div
-              onClick={() => router.push('/create-session')}
-              style={{
-                textAlign: 'center',
-                cursor: 'pointer',
-                background: 'linear-gradient(135deg, #FF2D7E 0%, #C91F5E 100%)',
-                borderRadius: 8,
-                padding: '48px 24px',
-              }}
-            >
-              <Title level={3} style={{ color: '#FFFFFF', marginBottom: 8 }}>Create a Party 🎤</Title>
-              <Text style={{ color: 'rgba(255,255,255,0.9)' }}>Start a new karaoke session</Text>
+      <Content style={{ padding: '24px', display: 'flex', justifyContent: 'center', minHeight: 'calc(100vh - 64px)' }}>
+        <div style={{ maxWidth: 700, width: '100%', display: 'flex', flexDirection: 'column', gap: 24 }}>
+            {/* Action cards */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+              <div
+                onClick={() => router.push('/create-session')}
+                className="shine-card"
+                style={{ textAlign: 'center', cursor: 'pointer', background: 'linear-gradient(135deg, #FF2D7E 0%, #C91F5E 100%)', borderRadius: 8, padding: '24px 16px' }}
+              >
+                <Title level={4} style={{ color: '#FFFFFF', marginBottom: 4 }}>Create a Session</Title>
+                <Text style={{ color: 'rgba(255,255,255,0.9)' }}>Start a new karaoke session</Text>
+              </div>
+              <div
+                onClick={() => router.push('/join-session')}
+                className="shine-card"
+                style={{ textAlign: 'center', cursor: 'pointer', background: 'linear-gradient(135deg, #00C2FF 0%, #0091C7 100%)', borderRadius: 8, padding: '24px 16px' }}
+              >
+                <Title level={4} style={{ color: '#FFFFFF', marginBottom: 4 }}>Join a Session</Title>
+                <Text style={{ color: 'rgba(255,255,255,0.9)' }}>Enter a session PIN</Text>
+              </div>
             </div>
 
-            <div
-              onClick={() => router.push('/join-session')}
-              style={{
-                textAlign: 'center',
-                cursor: 'pointer',
-                background: 'linear-gradient(135deg, #00C2FF 0%, #0091C7 100%)',
-                borderRadius: 8,
-                padding: '48px 24px',
-              }}
-            >
-              <Title level={3} style={{ color: '#FFFFFF', marginBottom: 8 }}>Join a Party 🎉</Title>
-              <Text style={{ color: 'rgba(255,255,255,0.9)' }}>Enter a session PIN</Text>
+            {/* Session history */}
+            <div style={{ background: '#1A1A2E', borderRadius: 12, padding: 24, border: '1px solid rgba(255,255,255,0.08)' }}>
+              <Tabs items={tabItems} />
             </div>
-          </div>
-
-          {/* Session history tabs */}
-          <div style={{ background: "#1A1A2E", borderRadius: 12, padding: 24, border: "1px solid rgba(255,255,255,0.08)" }}>
-            <Tabs items={tabItems} />
-          </div>
-
         </div>
       </Content>
     </Layout>
