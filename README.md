@@ -88,7 +88,7 @@ npm install
 npm run dev
 ```
 
-Open [http://127.0.0.1:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
@@ -96,18 +96,56 @@ Open [http://127.0.0.1:3000](http://localhost:3000) in your browser.
 
 ```
 app/
-├── components/          # Shared UI components
-│   ├── LyricsDisplay    # Real-time lyrics view
-│   ├── ReactionBar      # Live emoji reactions
-│   ├── SongSearchDrawer # Song search
-│   └── YouTubePlayer    # YouTube playback (admin only)
-├── context/             # React contexts (STOMP)
-├── hooks/               # Custom hooks (lyrics, queue, playback, …)
-├── sessions/[sessionId] # Live karaoke session page
-├── dashboard/           # User dashboard
-├── change-password/     # Change User Password   
-├── create-session/      # Host flow
-└── join-session/        # Guest flow
+├── api/                        # API client
+│   └── apiService.ts           # Centralized HTTP request helpers
+├── components/                 # Shared UI components
+│   ├── LyricsDisplay.tsx       # Real-time synchronized lyrics view
+│   ├── ParticipantLabel.tsx    # Displays a single session participant
+│   ├── ReactionBar.tsx         # Live emoji reactions
+│   ├── SessionSidebar.tsx      # Sidebar showing participants & queue
+│   ├── SongSearchContent.tsx   # Reusable song search UI (used in drawer & join flow)
+│   ├── SongSearchDrawer.tsx    # Slide-in panel for searching & adding songs
+│   ├── VotingPhase.tsx         # Voting UI with live vote counts
+│   ├── WaitingLobby.tsx        # Lobby shown before the session starts
+│   └── YouTubePlayer.tsx       # YouTube playback (host only)
+├── constants/                  # Shared constants
+│   └── dimensions.ts           # Layout / sizing constants
+├── context/                    # React contexts
+│   └── StompContext.tsx        # Global WebSocket (STOMP) connection & provider
+├── hooks/                      # Custom React hooks
+│   ├── useApi.ts               # Generic fetch wrapper
+│   ├── useLocalStorage.ts      # Persistent local storage state
+│   ├── useLyrics.ts            # Subscribes to real-time lyrics topic
+│   ├── useReactions.ts         # Subscribes to emoji reaction topic
+│   ├── useSessionReview.ts     # Fetches ended-session review data
+│   ├── useSessionStatus.ts     # Tracks live session state machine
+│   ├── useSongQueue.ts         # Manages shared song queue via WebSocket
+│   ├── useSongSearch.ts        # YouTube catalog search logic
+│   ├── useVotingRound.ts       # Voting round state & WebSocket subscription
+│   └── useWindowSize.tsx       # Responsive window dimensions
+├── sessions/[sessionId]/       # Live karaoke session
+│   ├── layout.tsx              # Session layout (wraps STOMP provider)
+│   ├── page.tsx                # Main session page (orchestrates all session components)
+│   └── review/
+│       └── page.tsx            # Post-session review screen
+├── styles/                     # Global styles
+│   ├── globals.css
+│   └── page.module.css
+├── types/                      # Shared TypeScript types
+│   ├── error.ts
+│   ├── reaction.ts
+│   ├── session.ts
+│   ├── song.ts
+│   ├── user.ts
+│   └── voting.ts
+├── utils/                      # Utility functions
+│   ├── domain.ts               # Domain / URL helpers
+│   ├── environment.ts          # Environment variable access
+│   └── uuid.ts                 # UUID generation
+├── change-password/            # Change password page
+├── create-session/             # Host flow – create a new session
+├── dashboard/                  # User dashboard (joined & hosted sessions)
+└── join-session/               # Guest flow – join via PIN
 ```
 
 ---
