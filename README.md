@@ -88,7 +88,7 @@ npm install
 npm run dev
 ```
 
-Open [http://127.0.0.1:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
@@ -96,27 +96,87 @@ Open [http://127.0.0.1:3000](http://localhost:3000) in your browser.
 
 ```
 app/
-├── components/          # Shared UI components
-│   ├── LyricsDisplay    # Real-time lyrics view
-│   ├── ReactionBar      # Live emoji reactions
-│   ├── SongSearchDrawer # Song search
-│   └── YouTubePlayer    # YouTube playback (admin only)
-├── context/             # React contexts (STOMP)
-├── hooks/               # Custom hooks (lyrics, queue, playback, …)
-├── sessions/[sessionId] # Live karaoke session page
-├── dashboard/           # User dashboard
-├── change-password/     # Change User Password   
-├── create-session/      # Host flow
-└── join-session/        # Guest flow
+├── api/                        # API client
+│   └── apiService.ts           # Centralized HTTP request helpers
+├── components/                 # Shared UI components
+│   ├── LyricsDisplay.tsx       # Real-time synchronized lyrics view
+│   ├── ParticipantLabel.tsx    # Displays a single session participant
+│   ├── ReactionBar.tsx         # Live emoji reactions
+│   ├── SessionSidebar.tsx      # Sidebar showing participants & queue
+│   ├── SongSearchContent.tsx   # Reusable song search UI (used in drawer & join flow)
+│   ├── SongSearchDrawer.tsx    # Slide-in panel for searching & adding songs
+│   ├── VotingPhase.tsx         # Voting UI with live vote counts
+│   ├── WaitingLobby.tsx        # Lobby shown before the session starts
+│   └── YouTubePlayer.tsx       # YouTube playback (host only)
+├── constants/                  # Shared constants
+│   └── dimensions.ts           # Layout / sizing constants
+├── context/                    # React contexts
+│   └── StompContext.tsx        # Global WebSocket (STOMP) connection & provider
+├── hooks/                      # Custom React hooks
+│   ├── useApi.ts               # Generic fetch wrapper
+│   ├── useLocalStorage.ts      # Persistent local storage state
+│   ├── useLyrics.ts            # Subscribes to real-time lyrics topic
+│   ├── useReactions.ts         # Subscribes to emoji reaction topic
+│   ├── useSessionReview.ts     # Fetches ended-session review data
+│   ├── useSessionStatus.ts     # Tracks live session state machine
+│   ├── useSongQueue.ts         # Manages shared song queue via WebSocket
+│   ├── useSongSearch.ts        # YouTube catalog search logic
+│   ├── useVotingRound.ts       # Voting round state & WebSocket subscription
+│   └── useWindowSize.tsx       # Responsive window dimensions
+├── sessions/[sessionId]/       # Live karaoke session
+│   ├── layout.tsx              # Session layout (wraps STOMP provider)
+│   ├── page.tsx                # Main session page (orchestrates all session components)
+│   └── review/
+│       └── page.tsx            # Post-session review screen
+├── styles/                     # Global styles
+│   ├── globals.css
+│   └── page.module.css
+├── types/                      # Shared TypeScript types
+│   ├── error.ts
+│   ├── reaction.ts
+│   ├── session.ts
+│   ├── song.ts
+│   ├── user.ts
+│   └── voting.ts
+├── utils/                      # Utility functions
+│   ├── domain.ts               # Domain / URL helpers
+│   ├── environment.ts          # Environment variable access
+│   └── uuid.ts                 # UUID generation
+├── change-password/            # Change password page
+├── create-session/             # Host flow – create a new session
+├── dashboard/                  # User dashboard (joined & hosted sessions)
+└── join-session/               # Guest flow – join via PIN
 ```
 
 ---
 
 ## Illustrations
 
-**Host:** Register → Create Session → get a PIN → waiting lobby → Start the Party → manage queue / trigger votes → End Session → Review screen.
+### Landing Page
+This is the first page of our Karaoke App, where a user can register or login.
 
-**Guest:** Log in → Join Session → enter PIN → add a song to the queue → watch lyrics, react, vote → Review screen.
+![Landing Page](public/screenshots/01_landing-page.png)
+
+### Dashboard
+After logging in, the user is redirected to a dashboard. Here, they can choose whether to start a party or join a session using a PIN. If the user has already created a session, they can rejoin an ongoing session or review the songs played in sessions that have already ended. The same applies to the joined session tab. To log out, the user can hover over their username in the top-right corner, where they can either log out or change their password.
+
+![Dashboard](public/screenshots/02_dashboard.png)
+
+### Session Screen
+This is where the fun happens. The lyrics of the current song are displayed in the center of the screen, while the music is played through the host's device. The host also has the ability to pause or end the session, as well as remove songs from the playlist. All participants can send emojis to cheer each other on and add new songs to the queue. At the top of the screen, there is an "Info" section in the header where session details are displayed. In the bottom-right corner you can see the current participants of that session.
+
+![Session Screen](public/screenshots/04_session-page.png)
+
+### Voting Screen
+When a song ends or the admin decides to skip it, a voting phase begins. Participants have 30 seconds to vote for the next song. A live leaderboard on the right shows which song is currently in the lead. Once the time is up, the winning song is displayed for a few seconds, after which the session resumes with the new song's lyrics shown on screen and playback starting automatically.
+
+![Voting Screen](public/screenshots/03_voting-screen.png)
+
+---
+
+**Host flow:** Register → Create Session → get a PIN → waiting lobby → Start the Party → manage queue / trigger votes → End Session → Review screen.
+
+**Guest flow:** Log in → Join Session → enter PIN → add a song to the queue → watch lyrics, react, vote → Review screen.
 
 ---
 
