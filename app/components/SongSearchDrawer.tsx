@@ -1,7 +1,7 @@
 "use client";
 
 import { Drawer, Input, Empty, Avatar } from "antd";
-import { SearchOutlined, PlusOutlined, WarningOutlined } from "@ant-design/icons";
+import { SearchOutlined, PlusOutlined, WarningOutlined, CloseCircleFilled } from "@ant-design/icons";
 import { useSongSearch } from "@/hooks/useSongSearch";
 
 const { Search } = Input;
@@ -40,7 +40,7 @@ export default function SongSearchDrawer({ open, onClose, onAddSong, sessionId }
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           loading={isLoading}
-          allowClear
+          allowClear={{ clearIcon: <CloseCircleFilled style={{ color: "rgba(255,255,255,0.35)" }} /> }}
         />
       </div>
 
@@ -93,7 +93,7 @@ export default function SongSearchDrawer({ open, onClose, onAddSong, sessionId }
       )}
 
       {!searchQuery && (
-        <Empty description="Search for songs to add to your queue" style={{ marginTop: 48 }} />
+        <Empty description={<span style={{ color: "rgba(255,255,255,0.45)" }}>Search for songs to add to your queue</span>} style={{ marginTop: 48 }} />
       )}
     </Drawer>
   );
