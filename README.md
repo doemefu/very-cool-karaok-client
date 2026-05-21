@@ -114,9 +114,31 @@ app/
 
 ## Illustrations
 
-**Host:** Register → Create Session → get a PIN → waiting lobby → Start the Party → manage queue / trigger votes → End Session → Review screen.
+### Landing Page
+This is the first page of our Karaoke App, where a user can register or login.
 
-**Guest:** Log in → Join Session → enter PIN → add a song to the queue → watch lyrics, react, vote → Review screen.
+![Landing Page](public/screenshots/01_landing-page.png)
+
+### Dashboard
+After logging in, the user is redirected to a dashboard. Here, they can choose whether to start a party or join a session using a PIN. If the user has already created a session, they can rejoin an ongoing session or review the songs played in sessions that have already ended. The same applies to the joined session tab. To log out, the user can hover over their username in the top-right corner, where they can either log out or change their password.
+
+![Dashboard](public/screenshots/02_dashboard.png)
+
+### Session Screen
+This is where the fun happens. The lyrics of the current song are displayed in the center of the screen, while the music is played through the host's device. The host also has the ability to pause or end the session, as well as remove songs from the playlist. All participants can send emojis to cheer each other on and add new songs to the queue. At the top of the screen, there is an "Info" section in the header where session details are displayed. In the bottom-right corner you can see the current participants of that session.
+
+![Session Screen](public/screenshots/04_session-page.png)
+
+### Voting Screen
+When a song ends or the admin decides to skip it, a voting phase begins. Participants have 30 seconds to vote for the next song. A live leaderboard on the right shows which song is currently in the lead. Once the time is up, the winning song is displayed for a few seconds, after which the session resumes with the new song's lyrics shown on screen and playback starting automatically.
+
+![Voting Screen](public/screenshots/03_voting-screen.png)
+
+---
+
+**Host flow:** Register → Create Session → get a PIN → waiting lobby → Start the Party → manage queue / trigger votes → End Session → Review screen.
+
+**Guest flow:** Log in → Join Session → enter PIN → add a song to the queue → watch lyrics, react, vote → Review screen.
 
 ---
 
