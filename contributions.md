@@ -157,15 +157,15 @@ reason).
 
 ## Contributions Week 8 - 18.05.2026 to 22.05.2026
 
-| **Student**                                     | **Date**   | **Link to Commit**                                             | **Description**                                                     | **Relevance** |
-|-------------------------------------------------|------------|----------------------------------------------------------------|---------------------------------------------------------------------|---------------|
-| **[@Oskar-567](https://github.com/Oskar-567) ** | 18.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/91    | #91 Highlight Host in Participant List                              | minor         |
-| **[@Oskar-567](https://github.com/Oskar-567)**  | 18.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/93    | #93 Spawn emojis at random place on screen                          | minor         |
-| **[@doemefu](https://github.com/doemefu)**      | 21.05.2026 | https://github.com/doemefu/very-cool-karaoke-server/pull/149   | #150 Switch from static openapi to dynamic generation               | major         |
-| **[@Unick1](https://github.com/Unick1)**        | 19.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/96    | #94 Restricting username to 30 characters                           | minor         |
-| **[@Unick1](https://github.com/Unick1)**        | 20.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/101   | #101 restricting character lengths for session name and description | minor         |
-| **[@Spring987](https://github.com/Spring987)**  | 20.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/98    | #98 Feature/logo UI fixes                                           | major         |
-| **[@Spring987](https://github.com/Spring987)**  | 21.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/97    | #95 fe session information                                          | major         |
-| **[@lurisz33](https://github.com/lurisz33)**    | 21.05.2026 | https://github.com/doemefu/very-cool-karaoke-server/pull/146   | #144 Remove unused code                                             | minor         |
-| **[@lurisz33](https://github.com/lurisz33)**    | 21.05.2026 | https://github.com/doemefu/very-cool-karaoke-server/pull/147   | #145 Extend Test Suite                                              | minor         |
+| **Student**                                    | **Date**   | **Link to Commit**                                             | **Description**                                                     | **Relevance** |
+|------------------------------------------------|------------|----------------------------------------------------------------|---------------------------------------------------------------------|---------------|
+| **[@Oskar-567](https://github.com/Oskar-567)** | 18.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/91    | #91 Highlight Host in Participant List                              | minor         |
+| **[@Oskar-567](https://github.com/Oskar-567)** | 18.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/93    | #93 Spawn emojis at random place on screen                          | minor         |
+| **[@doemefu](https://github.com/doemefu)**     | 21.05.2026 | https://github.com/doemefu/very-cool-karaoke-server/pull/149   | #150 Switch from static openapi to dynamic generation               | major         |
+| **[@Unick1](https://github.com/Unick1)**       | 19.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/96    | #94 Restricting username to 30 characters                           | minor         |
+| **[@Unick1](https://github.com/Unick1)**       | 20.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/101   | #101 restricting character lengths for session name and description | minor         |
+| **[@Spring987](https://github.com/Spring987)** | 20.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/98    | #98 Feature/logo UI fixes                                           | major         |
+| **[@Spring987](https://github.com/Spring987)** | 21.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/97    | #95 fe session information                                          | major         |
+| **[@lurisz33](https://github.com/lurisz33)**   | 21.05.2026 | https://github.com/doemefu/very-cool-karaoke-server/pull/146   | #144 Remove unused code                                             | minor         |
+| **[@lurisz33](https://github.com/lurisz33)**   | 21.05.2026 | https://github.com/doemefu/very-cool-karaoke-server/pull/147   | #145 Extend Test Suite                                              | minor         |
 ---
