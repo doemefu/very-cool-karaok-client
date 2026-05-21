@@ -163,6 +163,6 @@ reason).
 | **[@Oskar-567](https://github.com/Oskar-567)**    | 18.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/93 | #93 Spawn emojis at random place on screen                     | minor         |
 | **[@doemefu](https://github.com/doemefu)**        | 21.05.2026 | https://github.com/doemefu/very-cool-karaoke-server/pull/149  | #150 Switch from static openapi to dynamic generation          | major                            |
 | **[@Unick1](https://github.com/Unick1)**      | 19.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/96  | #94 Restricting username to 30 characters                      | minor                            |
-|**[@Unick1](https://github.com/Unick1)**        | 20.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/101 | restricting character lengths for session name and description | minor                            |
+|**[@Unick1](https://github.com/Unick1)**        | 20.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/101 | #101 restricting character lengths for session name and description | minor                            |
 
 ---
