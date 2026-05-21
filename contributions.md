@@ -155,7 +155,7 @@ reason).
 
 ---
 
-## Contributions Week 7 - 18.05.2026 to 22.05.2026
+## Contributions Week 8 - 18.05.2026 to 22.05.2026
 
 | **Student**                                       | **Date**   | **Link to Commit**                                         | **Description**                                                | **Relevance** |
 |---------------------------------------------------|------------|------------------------------------------------------------|----------------------------------------------------------------|---------------|
@@ -164,5 +164,7 @@ reason).
 | **[@doemefu](https://github.com/doemefu)**        | 21.05.2026 | https://github.com/doemefu/very-cool-karaoke-server/pull/149  | #150 Switch from static openapi to dynamic generation          | major                            |
 | **[@Unick1](https://github.com/Unick1)**      | 19.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/96  | #94 Restricting username to 30 characters                      | minor                            |
 |**[@Unick1](https://github.com/Unick1)**        | 20.05.2026 | https://github.com/doemefu/very-cool-karaoke-client/pull/101 | #101 restricting character lengths for session name and description | minor                            |
+| **[@lurisz33](https://github.com/lurisz33)**      | 21.05.2026 | https://github.com/doemefu/very-cool-karaoke-server/pull/146         | #144 Remove unused code    | minor         |
+| **[@lurisz33](https://github.com/lurisz33)**      | 21.05.2026 | https://github.com/doemefu/very-cool-karaoke-server/pull/147         | #145 Extend Test Suite    | minor         |
 
 ---
